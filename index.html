@@ -256,10 +256,7 @@
       <div class="field"><label for="company">Name of external client</label><input type="text" id="company" name="company" required></div>
       <div class="field"><label for="clientreg">External client's company/charity registration number (if applicable)</label><input type="text" id="clientreg" name="00N_client_regno"></div>
       <div class="field"><label for="clientcontact">Name of contact within client organisation</label><input type="text" id="clientcontact" name="00N_client_contact_name"></div>
-      <div class="row">
-        <div class="field"><label for="contacttel">Contact Tel No</label><input type="tel" id="contacttel" name="00N_contact_tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0131 451 3000"></div>
-        <div class="field"><label for="clientemail">Email</label><input type="email" id="clientemail" name="00N_client_email"></div>
-      </div>
+      <div class="field"><label for="clientemail">Email</label><input type="email" id="clientemail" name="00N_client_email"></div>
       <div class="field"><label for="clientaddress">Address</label><input type="text" id="clientaddress" name="00N_company_address"></div>
       <div class="row">
         <div class="field"><label for="clientweb">Website</label><input type="text" inputmode="url" autocomplete="url" id="clientweb" name="00N_client_website" placeholder="www.example.com"></div>
@@ -707,7 +704,7 @@
   // V11 SUBMISSION: field mapping, validation and send
   // =====================================================================
   var SUBMIT_URL = window.SUBMIT_URL_OVERRIDE || '/api/submit';
-  var FORM_VERSION = 'V13';
+  var FORM_VERSION = 'V14';
   // form field id -> [Salesforce API name, kind, max length (0 = none)]
   var FIELD_MAP = {
  "q1": [
@@ -804,11 +801,6 @@
   "Client_Contact_Name_GC__c",
   "str",
   255
- ],
- "contacttel": [
-  "Client_Contact_Phone_GC__c",
-  "str",
-  40
  ],
  "clientemail": [
   "Client_Email_GC__c",
@@ -919,7 +911,7 @@
   // form fields with no Salesforce field yet (sent in the "unmapped" block)
   var UNMAPPED = {};
   // always mandatory (conditional ones are handled below)
-  var REQUIRED_IDS = ["q1", "q2", "q3", "q4", "q5", "first_name", "last_name", "cemail", "jtitle", "grade", "empcat", "empnum", "campus", "school", "institute", "company", "clientcontact", "clientemail", "clientaddress", "postcode", "ptitle", "startdate", "enddate", "numdays", "pdesc", "q_support", "q_patent", "j1", "j2", "q_policyread", "q_coi"];
+  var REQUIRED_IDS = ["q1", "q2", "q3", "q4", "q5", "first_name", "last_name", "cemail", "jtitle", "grade", "empcat", "campus", "school", "institute", "company", "clientcontact", "clientemail", "clientaddress", "postcode", "ptitle", "startdate", "enddate", "numdays", "pdesc", "q_support", "q_patent", "j1", "j2", "q_policyread", "q_coi"];
   // repeating rows: list element id, JSON key, row label, data-field -> [Salesforce API name, kind, max length]
   var ROW_SETS = [
     {key:'supportingStaff', list:'staffList',        label:'Supporting Staff Member', map:{"00N_staff_name": ["Staff_Name_GC__c", "str", 255], "00N_staff_category": ["Staff_Category_GC__c", "pick", 0], "00N_staff_days": ["Days_on_Project_GC__c", "num", 0]}},
@@ -1074,17 +1066,6 @@
           showError('<strong>We could not reach the server.</strong> Check your connection and try again. Your answers are still on this page.');
         });
     });
-  })();
-  // ---- Contact telephone: digits, spaces, + ( ) - only; 7 to 15 digits; max 20 characters ----
-  (function(){
-    var t = document.getElementById('contacttel'); if (!t) return;
-    t.maxLength = 20;
-    function check(){
-      t.value = t.value.replace(/[^0-9+()\-\s]/g, '');
-      var d = t.value.replace(/\D/g, '').length;
-      t.setCustomValidity(!t.value.trim() || (d >= 7 && d <= 15) ? '' : 'Please enter a valid telephone number (7 to 15 digits).');
-    }
-    t.addEventListener('input', check); t.addEventListener('blur', check); check();
   })();
 </script>
 
