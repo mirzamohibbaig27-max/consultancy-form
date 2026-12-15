@@ -57,7 +57,7 @@
   },
   "Employee_Person_Number_GC__c": {
    "kind": "str",
-   "req": "Y",
+   "req": "N",
    "form": "empnum"
   },
   "Campus_GC__c": {
