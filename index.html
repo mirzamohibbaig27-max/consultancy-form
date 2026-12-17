@@ -547,7 +547,7 @@
       '</div>' +
       '<div class="row" style="margin-top:12px;">' +
         '<div><label>Brief description of work to be completed</label><textarea data-field="00N_subcon_desc" maxlength="5000"></textarea></div>' +
-        '<div><label>Cost (£, inclusive of VAT/Tax)</label><input type="number" min="0" data-field="00N_subcon_cost"></div>' +
+        '<div><label>Cost (£, inclusive of VAT/Tax) – TBD if not yet known</label><input type="number" min="0" placeholder="TBD" data-optional="1" data-field="00N_subcon_cost"></div>' +
       '</div>';
     list.appendChild(card);
     wireRemove(card, list, 'Sub-Contractor / Post Graduate Student');
@@ -965,7 +965,7 @@
         var rec = {}, missing = false;
         fields.forEach(function(f){
           var m = set.map[f.dataset.field]; var v = clean(f, m[1]);
-          if (v === undefined){ missing = true; f.classList.add('rec-missing'); if (!firstBad) firstBad = f; }
+          if (v === undefined){ if (f.dataset.optional) return; missing = true; f.classList.add('rec-missing'); if (!firstBad) firstBad = f; }
           else rec[m[0]] = v;
         });
         if (missing) problems.push(set.label + ' ' + (i + 1));
